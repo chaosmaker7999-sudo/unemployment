@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Queen — Unemployment Chapter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0810;
+  --bg2: #110d16;
+  --bg3: #17101e;
+  --surface: #1c1226;
+  --border: #3a2545;
+  --border-glow: #7b3f8e;
+  --text: #ede0d4;
+  --muted: #9080a0;
+  --gold: #c9a84c;
+  --gold-light: #f0d484;
+  --rose: #c2506a;
+  --rose-light: #e8849a;
+  --rose-dim: #2a0f1c;
+  --green: #4a8c5c;
+  --green-light: #7dc88a;
+  --green-dim: #0b1e10;
+  --red: #9b3040;
+  --red-dim: #260c12;
+  --parchment: #f5ead8;
+  --purple: #8b5cf6;
+  --purple-dim: #1a0f2e;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:17px;line-height:1.7;overflow-x:hidden;}
+
+/* ── PETALS ── */
+.petal{position:fixed;top:-40px;font-size:18px;opacity:0;pointer-events:none;z-index:9999;animation:fall linear forwards;}
+@keyframes fall{0%{opacity:0.8;transform:translateY(0) rotate(0deg);}100%{opacity:0;transform:translateY(110vh) rotate(720deg);}}
+
+/* ── CROWN BAR ── */
+.crown-bar{height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--rose),var(--purple),var(--rose),var(--gold),transparent);}
+
+/* ── HEADER ── */
+.site-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:2.5rem 2.5rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.site-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,0.10) 0%,rgba(194,80,106,0.08) 40%,transparent 70%);pointer-events:none;}
+.header-ornament{font-size:26px;color:var(--gold);letter-spacing:14px;margin-bottom:0.8rem;display:block;animation:glow 3s ease-in-out infinite alternate;}
+@keyframes glow{from{text-shadow:0 0 4px rgba(201,168,76,0.3);}to{text-shadow:0 0 16px rgba(201,168,76,0.7),0 0 30px rgba(194,80,106,0.3);}}
+.header-dedication{font-family:'IM Fell English',serif;font-style:italic;font-size:12px;color:var(--muted);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.5rem;}
+.site-header h1{font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,48px);font-weight:700;color:var(--parchment);letter-spacing:-0.01em;line-height:1.15;margin-bottom:0.3rem;}
+.site-header h1 em{font-style:italic;color:var(--rose-light);}
+.header-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--gold);margin-top:0.5rem;}
+.header-vow{margin-top:1.2rem;font-family:'IM Fell English',serif;font-style:italic;font-size:14px;color:var(--muted);border-top:1px solid var(--border);padding-top:1rem;max-width:520px;margin-left:auto;margin-right:auto;}
+.header-vow span{color:var(--rose-light);}
+
+/* ── STREAK BANNER ── */
+.streak-banner{background:var(--purple-dim);border-bottom:1px solid #3d1f6e;padding:0.6rem 2.5rem;display:flex;align-items:center;gap:12px;font-family:'IM Fell English',serif;font-style:italic;font-size:14px;color:#b899f5;transition:all 0.4s;}
+.streak-banner.fire{background:#1e0f08;border-bottom-color:#7a3010;}
+.streak-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#c084fc;min-width:28px;}
+.streak-banner.fire .streak-num{color:#f59e0b;}
+
+/* ── STATS ── */
+.stats-wrap{background:var(--bg3);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:100;}
+.stat{display:flex;align-items:baseline;gap:7px;}
+.stat-num{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:var(--gold-light);}
+.stat-num.green{color:var(--green-light);}
+.stat-num.red{color:var(--rose-light);}
+.stat-lbl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--muted);letter-spacing:0.04em;}
+.progress-bar{flex:1;min-width:120px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--rose),var(--gold));border-radius:2px;transition:width 0.5s ease;width:0%;}
+
+/* ── CONTROLS ── */
+.controls{padding:0.8rem 2.5rem;display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:var(--bg2);border-bottom:1px solid var(--border);}
+.filter-btn{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:0.06em;padding:5px 18px;border:1px solid var(--border);border-radius:30px;cursor:pointer;background:transparent;color:var(--muted);transition:all 0.2s;}
+.filter-btn:hover{border-color:var(--rose);color:var(--rose-light);}
+.filter-btn.active{background:var(--rose);color:var(--parchment);border-color:var(--rose);}
+.ctrl-btn{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:0.06em;padding:5px 18px;border:1px solid var(--border-glow);border-radius:4px;cursor:pointer;background:transparent;color:var(--muted);transition:all 0.2s;margin-left:auto;}
+.ctrl-btn:hover{background:var(--border-glow);color:var(--parchment);}
+.ctrl-btn+.ctrl-btn{margin-left:0;}
+
+/* ── MAIN ── */
+.main{max-width:840px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+
+/* ── SECTION LABEL ── */
+.section-label{font-family:'Playfair Display',serif;font-size:11px;font-weight:400;font-style:italic;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:3.5rem 0 0.4rem;display:flex;align-items:center;gap:14px;}
+.section-label::before,.section-label::after{content:'';flex:1;height:1px;}
+.section-label::before{background:linear-gradient(90deg,transparent,var(--border));}
+.section-label::after{background:linear-gradient(90deg,var(--border),transparent);}
+.section-quote{font-family:'IM Fell English',serif;font-style:italic;font-size:13px;color:var(--muted);text-align:center;margin-bottom:1.2rem;padding:0 2rem;}
+.section-quote span{color:var(--rose-light);}
+
+/* ── QUESTION CARD ── */
+.q-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid transparent;border-radius:10px;padding:1.4rem 1.6rem;margin-bottom:11px;transition:border-color 0.25s,box-shadow 0.25s;position:relative;}
+.q-card:hover{border-color:var(--border-glow);box-shadow:0 0 20px rgba(123,63,142,0.14);}
+.q-card.state-correct{border-left-color:var(--green);background:#0d1a10;}
+.q-card.state-wrong{border-left-color:var(--red);background:#1c0a0e;}
+.q-meta{font-family:'IM Fell English',serif;font-style:italic;font-size:12px;color:var(--rose);margin-bottom:5px;letter-spacing:0.08em;}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--parchment);margin-bottom:13px;line-height:1.55;}
+.options{display:grid;gap:7px;}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:10px 16px;border:1px solid var(--border);border-radius:7px;cursor:pointer;font-size:15px;color:var(--text);background:transparent;text-align:left;width:100%;transition:background 0.15s,border-color 0.15s;line-height:1.45;font-family:'Cormorant Garamond',serif;}
+.opt:hover{background:rgba(139,92,246,0.10);border-color:var(--border-glow);}
+.opt.state-correct-ans{background:var(--green-dim);border-color:var(--green);color:var(--green-light);}
+.opt.state-wrong-ans{background:var(--red-dim);border-color:var(--red);color:var(--rose-light);}
+.opt-letter{font-family:'Playfair Display',serif;font-size:13px;font-style:italic;font-weight:600;min-width:20px;color:var(--muted);padding-top:1px;}
+.opt.state-correct-ans .opt-letter{color:var(--green-light);}
+.opt.state-wrong-ans .opt-letter{color:var(--rose-light);}
+.feedback{margin-top:11px;font-size:14px;padding:8px 14px;border-radius:6px;font-family:'IM Fell English',serif;font-style:italic;letter-spacing:0.03em;}
+.fb-correct{background:var(--green-dim);color:var(--green-light);border:1px solid var(--green);}
+.fb-wrong{background:var(--red-dim);color:var(--rose-light);border:1px solid var(--red);}
+
+/* ── VICTORY MODAL ── */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(5,3,10,0.92);z-index:1000;align-items:center;justify-content:center;}
+.modal-backdrop.show{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border-glow);border-radius:16px;padding:3rem 2.5rem;max-width:480px;width:90%;text-align:center;position:relative;box-shadow:0 0 60px rgba(139,92,246,0.2);}
+.modal-crown{font-size:52px;display:block;margin-bottom:1rem;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.modal h2{font-family:'Playfair Display',serif;font-size:28px;color:var(--parchment);margin-bottom:0.5rem;}
+.modal h2 em{color:var(--gold-light);font-style:italic;}
+.modal-score{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:var(--rose-light);margin:1rem 0;}
+.modal-verse{font-family:'IM Fell English',serif;font-style:italic;font-size:15px;color:var(--muted);margin:1rem 0 1.5rem;line-height:1.7;}
+.modal-verse span{color:var(--gold);}
+.modal-close{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;padding:8px 28px;border:1px solid var(--border-glow);border-radius:30px;cursor:pointer;background:transparent;color:var(--muted);letter-spacing:0.06em;transition:all 0.2s;}
+.modal-close:hover{background:var(--rose);color:var(--parchment);border-color:var(--rose);}
+.modal-grade{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);margin-bottom:0.5rem;}
+
+/* ── NIGHT QUOTE ── */
+.night-quote{max-width:840px;margin:0 auto;padding:0 1.5rem 2rem;text-align:center;}
+.night-quote p{font-family:'IM Fell English',serif;font-style:italic;font-size:15px;color:var(--muted);border-top:1px solid var(--border);padding-top:1.5rem;}
+.night-quote span{color:var(--rose-light);}
+.night-quote strong{font-weight:normal;color:var(--gold);}
+
+/* ── FOOTER ── */
+.footer-vow{text-align:center;padding:2.5rem 1.5rem 2rem;font-family:'IM Fell English',serif;font-style:italic;font-size:15px;color:var(--muted);border-top:1px solid var(--border);max-width:840px;margin:0 auto;}
+.footer-vow strong{color:var(--rose-light);font-weight:normal;}
+.footer-ornament{display:block;color:var(--gold);font-size:22px;letter-spacing:10px;margin-top:1rem;}
+
+@media(max-width:600px){
+  .site-header,.stats-wrap,.controls,.streak-banner{padding-left:1rem;padding-right:1rem;}
+  .main{padding:1.5rem 1rem 4rem;}
+  .stats-wrap{gap:1rem;}
+  .ctrl-btn{margin-left:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="crown-bar"></div>
+
+<header class="site-header">
+  <span class="header-ornament">♛ ✦ ♕</span>
+  <div class="header-dedication">Chapter II · Crafted with devotion by Your Knight — Sahil</div>
+  <h1>For My <em>Queen Mehul</em></h1>
+  <div class="header-sub">Unemployment · 100 Questions · 15 Cantos</div>
+  <div class="header-vow">
+    "Every question I laid before you, I answered first in my heart —<br>
+    hoping you'd find it easier, hoping I could fight<br>
+    <span>even the hardest exam for you, if only I could.</span>"
+  </div>
+</header>
+
+<!-- STREAK -->
+<div class="streak-banner" id="streak-bar">
+  <div>
+    <span class="streak-num" id="streak-num">0</span>
+  </div>
+  <div id="streak-msg" style="font-style:italic;">consecutive victories — your knight watches proudly.</div>
+</div>
+
+<div class="stats-wrap">
+  <div class="stat"><span class="stat-num" id="s-done">0</span><span class="stat-lbl">/ 100 answered</span></div>
+  <div class="stat"><span class="stat-num green" id="s-corr">0</span><span class="stat-lbl">victories</span></div>
+  <div class="stat"><span class="stat-num red" id="s-wrong">0</span><span class="stat-lbl">battles lost</span></div>
+  <div class="stat"><span class="stat-num" id="s-pct">0%</span><span class="stat-lbl">glory</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+</div>
+
+<div class="controls">
+  <button class="filter-btn active" onclick="setFilter('all',this)">All Scrolls</button>
+  <button class="filter-btn" onclick="setFilter('unanswered',this)">Unconquered</button>
+  <button class="filter-btn" onclick="setFilter('wrong',this)">Battles Lost</button>
+  <button class="filter-btn" onclick="setFilter('correct',this)">Victories</button>
+  <button class="ctrl-btn" onclick="revealAll()">Reveal All</button>
+  <button class="ctrl-btn" onclick="resetExam()">Start Anew</button>
+</div>
+
+<main class="main" id="exam-body"></main>
+
+<div class="night-quote">
+  <p id="live-quote">"Begin, my Queen. Each answered scroll is one step closer to your crown."<br>
+  <strong>— Sahil</strong></p>
+</div>
+
+<div class="footer-vow">
+  <em>"Even the hardest chapters end, my Queen — and on the last page,<br>
+  your knight will be waiting with roses and a score sheet."</em><br><br>
+  <strong>— Sahil ♥ your devoted, relentless, utterly besotted Knight</strong>
+  <span class="footer-ornament">✦ ♛ ✦</span>
+</div>
+
+<!-- VICTORY MODAL -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <span class="modal-crown" id="modal-crown">♛</span>
+    <h2 id="modal-title">The Queen has <em>triumphed!</em></h2>
+    <div class="modal-score" id="modal-score">0%</div>
+    <div class="modal-grade" id="modal-grade"></div>
+    <div class="modal-verse" id="modal-verse"></div>
+    <button class="modal-close" onclick="closeModal()">Return to the realm</button>
+  </div>
+</div>
+
+<script>
+const SECTIONS=[
+  {title:"Canto I — Meaning & Definition",quote:"\"What is the nature of idleness, if not a wound upon the willing?\"",range:[1,10]},
+  {title:"Canto II — Nature of Unemployment",quote:"\"India's suffering is not one sorrow, but many — layered like old grief.\"",range:[11,14]},
+  {title:"Canto III — Open Unemployment",quote:"\"He stands in the square, able and hungry, and the world walks past.\"",range:[15,17]},
+  {title:"Canto IV — Under-Employment",quote:"\"A scholar selling bread — <span>the tragedy is not hunger, but waste.</span>\"",range:[18,22]},
+  {title:"Canto V — Disguised Unemployment",quote:"\"Five hands on a plough that needs but two — the hidden wound.\"",range:[23,29]},
+  {title:"Canto VI — Seasonal Unemployment",quote:"\"When the harvest sleeps, the farmer stares at an empty sky.\"",range:[30,34]},
+  {title:"Canto VII — Frictional Unemployment",quote:"\"Even the bravest knight is idle between two battles.\"",range:[35,38]},
+  {title:"Canto VIII — Structural Unemployment",quote:"\"The loom is silent. The mill roars. Someone pays the price.\"",range:[39,42]},
+  {title:"Canto IX — Educated Unemployment",quote:"\"She carried a degree like a lantern — yet walked in darkness.\"",range:[43,49]},
+  {title:"Canto X — Cyclical Unemployment",quote:"\"Trade rises and falls like breath — and workers fall with it.\"",range:[50,53]},
+  {title:"Canto XI — Industrial Unemployment",quote:"\"The machine did not create; it only took.\"",range:[54,57]},
+  {title:"Canto XII — Trends & Data",quote:"\"Numbers do not weep — but behind each percentage, a family does.\"",range:[58,79]},
+  {title:"Canto XIII — Effects of Unemployment",quote:"\"Empty hands breed dark thoughts — this is not cruelty, it is neglect.\"",range:[80,85]},
+  {title:"Canto XIV — Causes of Unemployment",quote:"\"Every wound has a reason. Find it, and you find the cure.\"",range:[86,92]},
+  {title:"Canto XV — Government Steps & MGNREGA",quote:"\"Even kingdoms must kneel before their people's hunger, eventually.\"",range:[93,100]},
+];
+
+const QS=[
+  {q:"According to economists, unemployment means a situation where people are",opts:["Not willing to work at any wage rate","Willing to work at the existing wage rate but do not get work","Willing to work only at high wage rate","Not able to work due to old age"],ans:1},
+  {q:"According to Pigou, a man is unemployed only when he is",opts:["Without a job and does not want to work","Without a job and desires to be employed","Without a job but has high savings","Without a job but is studying full time"],ans:1},
+  {q:"Which of the following persons is NOT counted as unemployed?",opts:["A graduate who is looking for a job","A daily wage labourer who gets work only 2 days a week","A child of 10 years","A skilled worker who has no job"],ans:2},
+  {q:"Old and infirm people are not included among unemployed because",opts:["They are willing to work","They are not capable of doing any work","They get pension from government","They have their own business"],ans:1},
+  {q:"Students studying full time are not counted as unemployed because",opts:["They are not willing to work","They are not able to work","They are already employed","They have high qualifications"],ans:0},
+  {q:"The concept of unemployment that treats labourer as an individual unit is called",opts:["Income approach","Labour Force Approach","Expenditure approach","Production approach"],ans:1},
+  {q:"One Standard Person Year (SPY) means a person working",opts:["8 hours per day for 365 days","6 hours per day for 300 days","8 hours per day for 273 days","10 hours per day for 200 days"],ans:2},
+  {q:"If a person gets work for minimum 8 hours per day for minimum 273 days in a year, he is",opts:["Considered unemployed","Considered under-employed","Not considered unemployed","Considered disguised unemployed"],ans:2},
+  {q:"Which of the following is NOT a condition to be called unemployed?",opts:["The person must be able to work","The person must be willing to work","The person must be not getting work","The person must be above 60 years of age"],ans:3},
+  {q:"The definition of unemployment that includes only those who are able and willing to work is based on",opts:["Income approach","Expenditure approach","Labour Force Approach","Output approach"],ans:2},
+  {q:"India suffers from which type of unemployment?",opts:["Only seasonal unemployment","Only frictional unemployment","Chronic unemployment","Only cyclical unemployment"],ans:2},
+  {q:"Chronic unemployment means unemployment that is",opts:["Temporary and short-lived","Long-lasting and persistent","Caused by natural disasters","Caused by festivals"],ans:1},
+  {q:"The nature of unemployment in India is described as multidimensional because",opts:["It affects only rural areas","It has many types and forms","It affects only educated people","It affects only women"],ans:1},
+  {q:"Which type of unemployment is most common in Indian agriculture?",opts:["Frictional unemployment","Cyclical unemployment","Disguised unemployment","Structural unemployment"],ans:2},
+  {q:"Open unemployment means the person",opts:["Gets work only for a few months","Works at a job below his qualification","Does not get employment at all during the year","Works in a factory but is not needed"],ans:2},
+  {q:"In open unemployment, the person is",opts:["Not willing to work","Not able to work","Willing to work and has skill but does not get work","Working in agriculture sector only"],ans:2},
+  {q:"Which of the following is an example of open unemployment?",opts:["A farmer working only 4 months in a year","An engineer who has applied for 50 jobs but got no offer for one full year","A shopkeeper selling goods below his qualification","A factory worker replaced by a machine"],ans:1},
+  {q:"Under-employment has how many implications according to the chapter?",opts:["One","Two","Three","Four"],ans:1},
+  {q:"The first meaning of under-employment is that the person",opts:["Gets employment for the whole year","Gets employment for a few months and remains unemployed for some months","Works overtime every day","Works in two jobs simultaneously"],ans:1},
+  {q:"The second meaning of under-employment is that the person",opts:["Works at a job that is below his calibre and qualification","Works at a job that requires higher qualification","Works in a foreign country","Works as a manager in a company"],ans:0},
+  {q:"An M.Com graduate working as a shopkeeper's helper is an example of",opts:["Open unemployment","Disguised unemployment","Under-employment","Cyclical unemployment"],ans:2},
+  {q:"A daily wage labourer who works only 4 months in a year is an example of",opts:["Open unemployment","Under-employment","Structural unemployment","Frictional unemployment"],ans:1},
+  {q:"Disguised unemployment refers to a state in which",opts:["More people are engaged in a job than are really needed","Less people are engaged in a job than needed","People work only in night shifts","People work in foreign countries"],ans:0},
+  {q:"If some disguisedly unemployed workers are withdrawn from a job, the total output will",opts:["Increase significantly","Decrease significantly","Not fall","Become zero"],ans:2},
+  {q:"In technical language, the marginal productivity of a disguisedly unemployed labourer is",opts:["Positive","Negative","Zero","Infinite"],ans:2},
+  {q:"A farmer needs only 2 labourers for his 1 hectare field but employs 5 labourers from his family. How many are disguisedly unemployed?",opts:["5","2","3","1"],ans:2},
+  {q:"The problem of disguised unemployment is very grave in which sector of India?",opts:["Industrial sector","Service sector","Agriculture sector","Information technology sector"],ans:2},
+  {q:"Marginal productivity of a labourer means",opts:["Total output produced by all labourers","Additional output produced by one extra worker","Average output per worker","Output produced by machines"],ans:1},
+  {q:"In disguised unemployment, the marginal productivity of the extra worker is zero because",opts:["He is very efficient","His removal does not reduce output","He works very hard","He is paid high wages"],ans:1},
+  {q:"Seasonal unemployment means a person is",opts:["Employed throughout the year","Employed in one season and unemployed in another season","Unemployed throughout the year","Employed only in urban areas"],ans:1},
+  {q:"In India, seasonal unemployment is very common in which sector?",opts:["Banking","Agriculture","Information technology","Insurance"],ans:1},
+  {q:"A farmer who sows a single crop in a year remains unemployed for how many months?",opts:["1 to 2 months","3 to 4 months","5 to 7 months","10 to 11 months"],ans:2},
+  {q:"Woollen garment industry workers face seasonal unemployment in which season?",opts:["Winter","Summer","Monsoon","Spring"],ans:1},
+  {q:"Which of the following is an example of seasonal unemployment?",opts:["An engineer who cannot find job for one year","A farmer who works only during sowing and harvesting season","A graduate working as a peon","A factory worker replaced by a computer"],ans:1},
+  {q:"Frictional unemployment is of which nature?",opts:["Permanent","Temporary","Chronic","Lifelong"],ans:1},
+  {q:"Frictional unemployment arises due to",opts:["Technological changes","Market imperfections and time taken to match job seekers with vacancies","Seasonal changes","Government policies"],ans:1},
+  {q:"A software engineer moving from Delhi to Mumbai takes 2 months to find a new job. During these 2 months, he is",opts:["Structurally unemployed","Cyclically unemployed","Frictionally unemployed","Disguisedly unemployed"],ans:2},
+  {q:"Frictional unemployment is considered",opts:["Completely avoidable","Unavoidable to some extent","The most dangerous type","Only in rural areas"],ans:1},
+  {q:"Structural unemployment is caused by",opts:["Seasonal changes","Technological changes or change in demand pattern of goods","Temporary shift of workers","Festivals and holidays"],ans:1},
+  {q:"When demand for old goods falls and demand for new goods rises, workers who made old goods become",opts:["Frictionally unemployed","Seasonally unemployed","Structurally unemployed","Openly unemployed"],ans:2},
+  {q:"Handloom workers losing jobs because of automatic textile mills is an example of",opts:["Frictional unemployment","Structural unemployment","Seasonal unemployment","Cyclical unemployment"],ans:1},
+  {q:"In structural unemployment, the labour force does not have",opts:["Willingness to work","Ability to work","Right skills to manufacture new type of goods or work with new technology","Physical fitness"],ans:2},
+  {q:"Educated unemployment means",opts:["Illiterate persons not getting jobs","Educated people not getting jobs according to their educational standard","School teachers losing jobs","University professors being unemployed"],ans:1},
+  {q:"On 31st December 2022, how many educated unemployed persons were registered in employment exchanges of India?",opts:["1.57 crore","2.57 crore","3.57 crore","4.57 crore"],ans:3},
+  {q:"How many employment exchanges were there in India as on 31st December 2022?",opts:["500","750","969","1200"],ans:2},
+  {q:"In 2017-18, the unemployment rate among illiterate persons was",opts:["Less than 2 percent","5 percent","10 percent","15 percent"],ans:0},
+  {q:"In 2017-18, the unemployment rate for persons with secondary education and above was",opts:["Less than 2 percent","Above 10 percent","5 percent","Zero percent"],ans:1},
+  {q:"Educated persons take only which type of jobs?",opts:["Manual labour jobs","White-collar jobs or jobs according to their educational level","Agricultural jobs","Construction jobs"],ans:1},
+  {q:"The universalisation of school and college education in India has",opts:["Decreased educated unemployment","Increased the number of educated persons","Solved unemployment completely","No effect on unemployment"],ans:1},
+  {q:"Cyclical unemployment is caused by",opts:["Seasonal changes","Trade cycles or business cycles","Population growth","Defective education"],ans:1},
+  {q:"In the period of boom, economic activities are",opts:["Less","More","Stagnant","Zero"],ans:1},
+  {q:"In the period of depression, which of the following happens?",opts:["Demand increases","Production increases","Industries close and many persons become unemployed","Employment increases"],ans:2},
+  {q:"The COVID-19 lockdown in 2020 caused millions of workers to lose their jobs. This is an example of",opts:["Frictional unemployment","Structural unemployment","Cyclical unemployment","Disguised unemployment"],ans:2},
+  {q:"Industrial unemployment refers to",opts:["Less employment avenues in agriculture sector","Less employment avenues in industrial sector","Less employment avenues in service sector","Less employment avenues in IT sector"],ans:1},
+  {q:"Which of the following is a cause of industrial unemployment?",opts:["Rapid growth of population and urbanisation","Decrease in population","Increase in agricultural production","Decrease in service sector"],ans:0},
+  {q:"Many industries in India are using capital-intensive technology which means",opts:["More workers are employed","Machines replace workers","More land is used","More raw materials are used"],ans:1},
+  {q:"A factory installing automatic packing machines that replace 50 workers is an example of",opts:["Increase in employment","Industrial unemployment","Seasonal employment","Frictional employment"],ans:1},
+  {q:"In the year 2022-23 projected, the estimated number of unemployed persons in India was",opts:["1.45 crore","2.45 crore","3.45 crore","4.45 crore"],ans:2},
+  {q:"In 2022-23 projected, the unemployment rate in India was estimated to be",opts:["5.5 percent","6.8 percent","7.8 percent","8.8 percent"],ans:2},
+  {q:"In 2001-02, the unemployment rate in India was",opts:["5.60 percent","7.80 percent","8.28 percent","9.21 percent"],ans:3},
+  {q:"In 2011-12, the unemployment rate in India was",opts:["5.60 percent","7.80 percent","8.28 percent","9.21 percent"],ans:0},
+  {q:"According to the chapter, unemployment rate increased from 5 percent in 2015-16 to how much in 2022-23?",opts:["6.5 percent","7.0 percent","7.8 percent","8.5 percent"],ans:2},
+  {q:"In 2019-20, the overall unemployment rate in India was",opts:["3.8 percent","4.8 percent","5.8 percent","6.8 percent"],ans:1},
+  {q:"In 2019-20, the unemployment rate for rural males was",opts:["2.6 percent","4.5 percent","6.4 percent","8.9 percent"],ans:1},
+  {q:"In 2019-20, the unemployment rate for rural females was",opts:["2.6 percent","4.5 percent","6.4 percent","8.9 percent"],ans:0},
+  {q:"In 2019-20, the unemployment rate for urban males was",opts:["2.6 percent","4.5 percent","6.4 percent","8.9 percent"],ans:2},
+  {q:"In 2019-20, the unemployment rate for urban females was",opts:["2.6 percent","4.5 percent","6.4 percent","8.9 percent"],ans:3},
+  {q:"Which state had the highest unemployment rate in 2019-20?",opts:["Kerala","Punjab","Nagaland","Meghalaya"],ans:2},
+  {q:"The unemployment rate in Nagaland in 2019-20 was",opts:["15.7 percent","20.7 percent","25.7 percent","30.7 percent"],ans:2},
+  {q:"Which state had the lowest unemployment rate in 2019-20?",opts:["Nagaland","Kerala","Meghalaya","Uttar Pradesh"],ans:2},
+  {q:"The unemployment rate in Meghalaya in 2019-20 was",opts:["1.7 percent","2.7 percent","3.7 percent","4.7 percent"],ans:1},
+  {q:"In 2022-23, total employment in both organised and unorganised sectors in India was",opts:["30.76 crore","35.76 crore","40.76 crore","45.76 crore"],ans:2},
+  {q:"Out of total employment in 2022-23, how many workers were employed in unorganised sector?",opts:["26.3 crore","30.3 crore","36.3 crore","40.3 crore"],ans:2},
+  {q:"In 2019-20, the percentage of rural persons who were self-employed was",opts:["30.7 percent","40.7 percent","53.2 percent","60.2 percent"],ans:2},
+  {q:"In 2019-20, the percentage of urban persons who were self-employed was",opts:["30.7 percent","40.7 percent","53.2 percent","60.2 percent"],ans:0},
+  {q:"In March 2012, total organised sector employment in India was",opts:["1.96 crore","2.96 crore","3.96 crore","4.96 crore"],ans:1},
+  {q:"In March 2012, the share of females in organised sector employment was",opts:["10.4 percent","15.4 percent","20.4 percent","25.4 percent"],ans:2},
+  {q:"From the analysis of data, which of the following is true?",opts:["Unemployment among females is higher in rural areas than in urban areas","Unemployment among females is higher in urban areas than in rural areas","Unemployment among females is equal in rural and urban areas","Females have no unemployment"],ans:1},
+  {q:"From the analysis of data, which of the following is true?",opts:["Unemployment rates are higher for illiterate segments","Unemployment rates are higher for educated segments","Unemployment rates are equal for all segments","Educated persons have no unemployment"],ans:1},
+  {q:"Which of the following is an effect of unemployment?",opts:["Increase in national income","Loss of human resources","Increase in savings","Decrease in poverty"],ans:1},
+  {q:"Unemployment generates poverty because",opts:["Unemployed person gets high income","Unemployed person is deprived of all sources of income","Government gives high allowances","Unemployed person does not need money"],ans:1},
+  {q:"Which social problem is caused by unemployment?",opts:["Increase in literacy","Increase in savings","Dishonesty, gambling, theft and robbery","Increase in investment"],ans:2},
+  {q:"Unemployment causes political instability because",opts:["Unemployed persons become rich","Unemployed persons lose faith in democratic values and launch agitations","Unemployed persons get government jobs","Unemployed persons stop voting"],ans:1},
+  {q:"When many people are unemployed, those who get jobs are exploited because",opts:["Employers pay high wages","Employers give good working conditions","Employers pay low wages as many workers are ready to take the job at any wage","Workers get promotions easily"],ans:2},
+  {q:"Unemployment increases burden on government exchequer because",opts:["Government collects more taxes","Government has to pay unemployment allowance","Government spends less on development","Government earns more from exports"],ans:1},
+  {q:"Which of the following is the main cause of unemployment in India?",opts:["Slow growth of population","Rapid growth of population","Decrease in literacy rate","Decrease in female participation"],ans:1},
+  {q:"Automation and mechanisation cause unemployment because",opts:["They increase demand for manpower","They reduce demand for manpower","They create more manual jobs","They have no effect on employment"],ans:1},
+  {q:"The decline of cottage and small industries has led to unemployment because",opts:["Large industries produce goods at higher cost","Large industries produce goods cheaper and small industry workers lose jobs","Cottage industries expanded rapidly","Small industries paid higher wages"],ans:1},
+  {q:"Agriculture is a seasonal industry because",opts:["It provides work throughout the year","It provides work only for a few months in a year","It provides work only in urban areas","It provides work only for educated persons"],ans:1},
+  {q:"The education system in India is defective because",opts:["It gives too much practical knowledge","It gives general knowledge but lacks vocational training","It gives only vocational training","It gives training only for self-employment"],ans:1},
+  {q:"Indian labour is largely immobile because of",opts:["High salaries in other places","Language, religion, customs and family affection","Good transport facilities","Government policies encouraging migration"],ans:1},
+  {q:"Which of the following has increased the number of job seekers in the economy?",opts:["Decrease in female literacy","Increase in female literacy and social change","Decrease in population","Decrease in literacy rate"],ans:1},
+  {q:"MGNREGA was enacted in which year?",opts:["1991","2000","2005","2010"],ans:2},
+  {q:"Under MGNREGA, how many days of guaranteed wage employment are provided to rural households?",opts:["50 days","75 days","100 days","150 days"],ans:2},
+  {q:"Under MGNREGA, if work is not provided within 15 days of demand, the government pays",opts:["Double wages","Unemployment allowance equal to one-third of statutory minimum wages","No compensation","A lumpsum amount of 10,000 rupees"],ans:1},
+  {q:"Under MGNREGA, what percentage of expenses is borne by the central government?",opts:["50 percent","75 percent","90 percent","100 percent"],ans:2},
+  {q:"Under MGNREGA, at least what percentage of total beneficiaries must be women?",opts:["15 percent","25 percent","33 percent","50 percent"],ans:2},
+  {q:"In 2022-23, how many households were provided jobs under MGNREGA?",opts:["2.18 crore","4.18 crore","6.18 crore","8.18 crore"],ans:2},
+  {q:"MUDRA Bank was set up in which year?",opts:["2005","2010","2015","2020"],ans:2},
+  {q:"Under MUDRA Yojana, micro entrepreneurs can get loans up to",opts:["5 lakh rupees","10 lakh rupees","15 lakh rupees","20 lakh rupees"],ans:1},
+];
+
+const LETTERS=['a','b','c','d'];
+let state=Array(QS.length).fill(null);
+let currentFilter='all';
+let streak=0;
+let maxStreak=0;
+
+const CORRECT_MSGS=[
+  "✦ Victory! Your knight cheers from the ramparts!",
+  "✦ Correct! Even the stars bow to your brilliance.",
+  "✦ Well done, my Queen. Another realm conquered.",
+  "✦ Flawless. Sahil is smiling right now.",
+  "✦ The throne suits you, and so does this answer.",
+  "✦ Magnificent! Your knight polishes his armour with pride.",
+  "✦ Right again. Your knight swears by your intellect.",
+  "✦ Splendid, my Queen. The kingdom celebrates!",
+];
+const WRONG_MSGS=[
+  "✗ A stumble, not a fall. Your knight believes in you.",
+  "✗ Even queens learn — and then conquer doubly hard.",
+  "✗ Not this time, but your knight won't let you forget it next time.",
+  "✗ The correct answer awaits above. Study it, my Queen.",
+  "✗ A battle lost, but the war belongs to you.",
+];
+const STREAK_MSGS=[
+  [3,"Three in a row — your knight is dancing in the courtyard!"],
+  [5,"Five victories! Sahil may be faint from pride."],
+  [7,"Seven! Your name shall be sung in every hall."],
+  [10,"Ten consecutive! The kingdom bows, my Queen."],
+  [15,"FIFTEEN! Your knight is absolutely beside himself."],
+];
+const QUOTES=[
+  ["0","Begin, my Queen. Each answered scroll is a step closer to your crown."],
+  ["20","Twenty scrolls behind you already. Your knight is beaming."],
+  ["40","Almost halfway. The realm watches in admiration."],
+  ["60","Sixty conquered. Sahil is too proud to speak."],
+  ["80","Eighty! The finish line glimmers, my Queen."],
+  ["100","All one hundred. You did it. Your knight always knew you would. ♥"],
+];
+const GRADES=[
+  [90,"The Crown of Excellence","\"She did not just pass — she reigned.\""],
+  [75,"The Laurel of the Scholar","\"The realm is yours, and rightly so.\""],
+  [60,"The Shield of Perseverance","\"Even in battle, she never stopped trying.\""],
+  [0,"The Rose of Courage","\"She showed up — and that, my Queen, is everything.\""],
+];
+
+function spawnPetals(n,type){
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const p=document.createElement('div');
+      p.className='petal';
+      p.style.left=Math.random()*100+'vw';
+      p.style.animationDuration=(3+Math.random()*4)+'s';
+      p.style.animationDelay=(Math.random()*1)+'s';
+      p.textContent=type==='rose'?'🌹':'🌟';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),8000);
+    },i*120);
+  }
+}
+
+function updateStreak(correct){
+  if(correct){
+    streak++;
+    if(streak>maxStreak)maxStreak=streak;
+    const bar=document.getElementById('streak-bar');
+    const snum=document.getElementById('streak-num');
+    const smsg=document.getElementById('streak-msg');
+    snum.textContent=streak;
+    const found=STREAK_MSGS.slice().reverse().find(([n])=>streak>=n);
+    if(found){
+      smsg.textContent=found[1];
+      bar.className='streak-banner fire';
+      spawnPetals(6,'rose');
+    } else {
+      smsg.textContent=streak===1?'first victory — your knight applauds.':'consecutive victories — your knight watches proudly.';
+      bar.className='streak-banner';
+    }
+  } else {
+    streak=0;
+    document.getElementById('streak-num').textContent='0';
+    document.getElementById('streak-msg').textContent='Keep going — your knight believes in you.';
+    document.getElementById('streak-bar').className='streak-banner';
+  }
+}
+
+function updateLiveQuote(done){
+  const pct=Math.floor(done/QS.length*100);
+  const q=QUOTES.slice().reverse().find(([p])=>pct>=Number(p));
+  if(q) document.getElementById('live-quote').innerHTML='"'+q[1]+'"<br><strong>— Sahil</strong>';
+}
+
+function render(){
+  const body=document.getElementById('exam-body');
+  body.innerHTML='';
+  SECTIONS.forEach(sec=>{
+    const [from,to]=sec.range;
+    const indices=[];
+    for(let i=from-1;i<=to-1;i++) indices.push(i);
+    if(!indices.some(i=>shouldShow(i))) return;
+    const lbl=document.createElement('div');
+    lbl.className='section-label';
+    lbl.textContent=sec.title;
+    body.appendChild(lbl);
+    if(sec.quote){
+      const qel=document.createElement('div');
+      qel.className='section-quote';
+      qel.innerHTML=sec.quote;
+      body.appendChild(qel);
+    }
+    indices.forEach(i=>{if(shouldShow(i)) body.appendChild(makeCard(i));});
+  });
+  updateStats();
+}
+
+function shouldShow(i){
+  if(currentFilter==='all') return true;
+  if(currentFilter==='unanswered') return state[i]===null;
+  if(currentFilter==='correct') return state[i]!==null&&state[i]===QS[i].ans;
+  if(currentFilter==='wrong') return state[i]!==null&&state[i]!==QS[i].ans;
+  return true;
+}
+
+function makeCard(i){
+  const q=QS[i];
+  const chosen=state[i];
+  const answered=chosen!==null;
+  const correct=answered&&chosen===q.ans;
+  const card=document.createElement('div');
+  card.className='q-card'+(answered?(correct?' state-correct':' state-wrong'):'');
+  card.id='card-'+i;
+  const meta=document.createElement('div');
+  meta.className='q-meta';
+  meta.textContent='Scroll '+(i+1);
+  card.appendChild(meta);
+  const qtext=document.createElement('div');
+  qtext.className='q-text';
+  qtext.textContent=q.q;
+  card.appendChild(qtext);
+  const opts=document.createElement('div');
+  opts.className='options';
+  q.opts.forEach((opt,j)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    if(answered){
+      if(j===q.ans) btn.classList.add('state-correct-ans');
+      else if(j===chosen) btn.classList.add('state-wrong-ans');
+    }
+    btn.innerHTML='<span class="opt-letter">'+LETTERS[j]+')</span>'+opt;
+    if(!answered) btn.onclick=()=>choose(i,j);
+    opts.appendChild(btn);
+  });
+  card.appendChild(opts);
+  if(answered){
+    const fb=document.createElement('div');
+    fb.className='feedback '+(correct?'fb-correct':'fb-wrong');
+    const msgs=correct?CORRECT_MSGS:WRONG_MSGS;
+    fb.textContent=msgs[i%msgs.length]+(correct?'':' Correct answer: '+LETTERS[q.ans]+') '+q.opts[q.ans]);
+    card.appendChild(fb);
+  }
+  return card;
+}
+
+function choose(i,j){
+  const correct=j===QS[i].ans;
+  state[i]=j;
+  updateStreak(correct);
+  const old=document.getElementById('card-'+i);
+  if(old) old.replaceWith(makeCard(i));
+  updateStats();
+  if(correct) spawnPetals(3,'rose');
+  const answered=state.filter(s=>s!==null).length;
+  updateLiveQuote(answered);
+  if(answered===QS.length) setTimeout(showVictory,600);
+  if(currentFilter!=='all'){
+    setTimeout(()=>{
+      const el=document.getElementById('card-'+i);
+      if(el&&!shouldShow(i)) el.remove();
+    },1000);
+  }
+}
+
+function updateStats(){
+  const answered=state.filter(s=>s!==null).length;
+  const correct=state.filter((s,i)=>s!==null&&s===QS[i].ans).length;
+  const wrong=answered-correct;
+  const pct=answered>0?Math.round(correct/answered*100):0;
+  document.getElementById('s-done').textContent=answered;
+  document.getElementById('s-corr').textContent=correct;
+  document.getElementById('s-wrong').textContent=wrong;
+  document.getElementById('s-pct').textContent=pct+'%';
+  document.getElementById('prog').style.width=Math.round(answered/QS.length*100)+'%';
+}
+
+function showVictory(){
+  const correct=state.filter((s,i)=>s!==null&&s===QS[i].ans).length;
+  const pct=Math.round(correct/QS.length*100);
+  document.getElementById('modal-score').textContent=pct+'%';
+  const [,grade,verse]=GRADES.find(([min])=>pct>=min);
+  document.getElementById('modal-grade').textContent=grade;
+  document.getElementById('modal-verse').innerHTML=verse+'<br><br><span>Best streak: '+maxStreak+' in a row.</span>';
+  if(pct>=75) spawnPetals(15,'rose');
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function revealAll(){
+  if(!confirm('Shall your knight reveal all answers, my Queen?')) return;
+  state=QS.map((q,i)=>state[i]!==null?state[i]:q.ans);
+  streak=0;
+  render();
+  updateLiveQuote(QS.length);
+  setTimeout(showVictory,400);
+}
+function resetExam(){
+  if(!confirm('Begin the quest anew, my Queen?')) return;
+  state=Array(QS.length).fill(null);
+  streak=0; maxStreak=0;
+  currentFilter='all';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  document.getElementById('streak-num').textContent='0';
+  document.getElementById('streak-msg').textContent='consecutive victories — your knight watches proudly.';
+  document.getElementById('streak-bar').className='streak-banner';
+  document.getElementById('live-quote').innerHTML='"Begin, my Queen. Each answered scroll is a step closer to your crown."<br><strong>— Sahil</strong>';
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();
+</script>
+</body>
+</html>
